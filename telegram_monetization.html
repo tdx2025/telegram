@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telegram Tender Channel — Monetization Model</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d14;
+    --surface: #111520;
+    --surface2: #161c2c;
+    --border: rgba(255,255,255,0.07);
+    --accent: #2AEFB0;
+    --accent2: #4B6EFF;
+    --accent3: #FFB800;
+    --free: #3a4a6b;
+    --premium: #1a3a2a;
+    --text: #e8eaf0;
+    --muted: #6b7494;
+    --tag-bg: rgba(42,239,176,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(75,110,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(75,110,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    margin-bottom: 64px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .logo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--tag-bg);
+    border: 1px solid rgba(42,239,176,0.25);
+    border-radius: 100px;
+    padding: 5px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .logo-tag::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* SECTION LABELS */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  }
+
+  /* CHANNEL COMPARISON */
+  .channels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .channel-card {
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid;
+  }
+
+  .channel-card.free {
+    background: linear-gradient(135deg, rgba(58,74,107,0.3), rgba(22,28,44,0.5));
+    border-color: rgba(107,116,148,0.3);
+  }
+
+  .channel-card.premium {
+    background: linear-gradient(135deg, rgba(42,239,176,0.08), rgba(22,44,34,0.6));
+    border-color: rgba(42,239,176,0.25);
+  }
+
+  .channel-card.premium::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(42,239,176,0.12), transparent 70%);
+    pointer-events: none;
+  }
+
+  .channel-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .channel-badge.free-badge {
+    background: rgba(107,116,148,0.2);
+    color: var(--muted);
+    border: 1px solid rgba(107,116,148,0.3);
+  }
+
+  .channel-badge.premium-badge {
+    background: rgba(42,239,176,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(42,239,176,0.3);
+  }
+
+  .channel-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .channel-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .channel-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: #b0b8d0;
+  }
+
+  .channel-features li .icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 14px;
+  }
+
+  /* PRICING */
+  .pricing-section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: default;
+  }
+
+  .price-card:hover {
+    border-color: rgba(42,239,176,0.4);
+    transform: translateY(-3px);
+  }
+
+  .price-card.featured {
+    border-color: rgba(42,239,176,0.35);
+    background: linear-gradient(160deg, rgba(42,239,176,0.06), var(--surface));
+  }
+
+  .price-card.featured .best-tag {
+    display: block;
+  }
+
+  .best-tag {
+    display: none;
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #000;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .plan-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .plan-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .plan-price sup {
+    font-size: 18px;
+    font-weight: 600;
+    vertical-align: super;
+  }
+
+  .plan-per {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .plan-saving {
+    font-size: 11px;
+    color: var(--accent3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* FUNNEL */
+  .funnel-section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .funnel-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 0 16px;
+    align-items: stretch;
+  }
+
+  .funnel-step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+    z-index: 1;
+    position: relative;
+  }
+
+  .step-line {
+    flex: 1;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent2), transparent);
+    margin: 6px 0;
+    opacity: 0.3;
+  }
+
+  .step-content {
+    padding-bottom: 28px;
+    padding-top: 6px;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .step-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 9px;
+    border-radius: 100px;
+    margin-top: 8px;
+  }
+
+  /* PAYMENT OPTIONS */
+  .payment-section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.35s ease both;
+  }
+
+  .payment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .payment-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .payment-card:hover { border-color: rgba(255,255,255,0.15); }
+
+  .phase-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+
+  .phase-a { background: rgba(107,116,148,0.2); color: #8899bb; border: 1px solid rgba(107,116,148,0.25); }
+  .phase-b { background: rgba(75,110,255,0.12); color: #7b97ff; border: 1px solid rgba(75,110,255,0.25); }
+  .phase-c { background: rgba(255,184,0,0.1); color: var(--accent3); border: 1px solid rgba(255,184,0,0.25); }
+
+  .payment-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .tools-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .tool-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .pro-con {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .pro, .con {
+    font-size: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    line-height: 1.4;
+  }
+
+  .pro { color: #7fcba8; }
+  .con { color: #c87878; }
+
+  /* REVENUE */
+  .revenue-section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .revenue-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .revenue-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .revenue-card.primary {
+    border-color: rgba(42,239,176,0.2);
+    background: linear-gradient(135deg, rgba(42,239,176,0.05), var(--surface));
+  }
+
+  .revenue-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .revenue-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .revenue-items li {
+    font-size: 13px;
+    color: #b0b8d0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  /* ROADMAP */
+  .roadmap-section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.45s ease both;
+  }
+
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .roadmap-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .roadmap-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .roadmap-card.p1::before { background: linear-gradient(90deg, #4B6EFF, #7B9FFF); }
+  .roadmap-card.p2::before { background: linear-gradient(90deg, #2AEFB0, #4B6EFF); }
+  .roadmap-card.p3::before { background: linear-gradient(90deg, var(--accent3), #FF8C42); }
+
+  .phase-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.07;
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+  }
+
+  .roadmap-phase {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .roadmap-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+
+  .roadmap-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .roadmap-items li {
+    font-size: 12.5px;
+    color: #9aa0bc;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .roadmap-items li::before {
+    content: '—';
+    color: var(--muted);
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* BOTTOM LINE */
+  .bottom-line {
+    animation: fadeUp 0.7s 0.5s ease both;
+    margin-bottom: 48px;
+  }
+
+  .bottom-card {
+    background: linear-gradient(135deg, rgba(42,239,176,0.06), rgba(75,110,255,0.06));
+    border: 1px solid rgba(42,239,176,0.2);
+    border-radius: 20px;
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .flow-line {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .flow-node {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .flow-node.highlight {
+    background: rgba(42,239,176,0.1);
+    border-color: rgba(42,239,176,0.35);
+    color: var(--accent);
+  }
+
+  .flow-arrow {
+    color: var(--muted);
+    font-size: 18px;
+    margin: 0 6px;
+    flex-shrink: 0;
+  }
+
+  .advantages-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .advantages-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  .adv-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* RISK */
+  .risk-section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.55s ease both;
+  }
+
+  .risk-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .risk-table th {
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .risk-table td {
+    padding: 13px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .risk-table tr:last-child td { border-bottom: none; }
+  .risk-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .risk-cell { color: #c87878; }
+  .mit-cell { color: #7fcba8; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* VALUE PROP BAND */
+  .value-band {
+    background: linear-gradient(135deg, rgba(42,239,176,0.08), rgba(75,110,255,0.08));
+    border: 1px solid rgba(42,239,176,0.15);
+    border-radius: 14px;
+    padding: 20px 28px;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.25s ease both;
+  }
+
+  .value-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+  }
+
+  .value-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .value-label {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .value-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 700px) {
+    .channels, .pricing-grid, .payment-grid, .roadmap-grid, .revenue-grid, .bottom-card {
+      grid-template-columns: 1fr;
+    }
+    .value-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-tag">Confidential · Partner Brief</div>
+    <h1>Telegram Tender Channel<br>Monetization Model</h1>
+    <p class="subtitle">A recurring-revenue consulting intelligence platform for the Uzbekistan market</p>
+  </header>
+
+  <!-- KEY METRICS -->
+  <div class="value-band">
+    <div class="value-item">
+      <div class="value-num">$25</div>
+      <div class="value-label">Monthly plan</div>
+    </div>
+    <div class="value-divider"></div>
+    <div class="value-item">
+      <div class="value-num">$69</div>
+      <div class="value-label">Quarterly plan</div>
+    </div>
+    <div class="value-divider"></div>
+    <div class="value-item">
+      <div class="value-num">$220</div>
+      <div class="value-label">Annual plan</div>
+    </div>
+    <div class="value-divider"></div>
+    <div class="value-item">
+      <div class="value-num">$18</div>
+      <div class="value-label">Effective price/mo (annual)</div>
+    </div>
+    <div class="value-divider"></div>
+    <div class="value-item">
+      <div class="value-num">28%</div>
+      <div class="value-label">Annual discount vs monthly</div>
+    </div>
+  </div>
+
+  <!-- CHANNEL STRUCTURE -->
+  <div class="section-label">01 — Channel Structure</div>
+  <div class="channels">
+    <div class="channel-card free">
+      <div class="channel-badge free-badge">🔓 Free Tier</div>
+      <div class="channel-title">Public Channel</div>
+      <ul class="channel-features">
+        <li><span class="icon">⏳</span> Delayed posts (3–5 business days)</li>
+        <li><span class="icon">📋</span> Limited tender details visible</li>
+        <li><span class="icon">🎯</span> Purpose: lead generation + trust building</li>
+        <li><span class="icon">📢</span> Same tenders — later delivery</li>
+        <li><span class="icon">👁</span> Builds audience awareness of value</li>
+      </ul>
+    </div>
+    <div class="channel-card premium">
+      <div class="channel-badge premium-badge">⭐ Premium Tier</div>
+      <div class="channel-title">Private Channel</div>
+      <ul class="channel-features">
+        <li><span class="icon">🚀</span> Real-time tenders — same day delivery</li>
+        <li><span class="icon">📄</span> Full structured details & requirements</li>
+        <li><span class="icon">✅</span> Standardized clean formatting</li>
+        <li><span class="icon">🔔</span> Instant push alerts</li>
+        <li><span class="icon">⭐</span> High-value tender tagging & scoring</li>
+        <li><span class="icon">🎯</span> Win probability indicators</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing-section">
+    <div class="section-label">02 — Subscription Pricing</div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="plan-name">Monthly</div>
+        <div class="plan-price"><sup>$</sup>25</div>
+        <div class="plan-per">per month</div>
+        <div class="plan-saving">Flexible entry point</div>
+      </div>
+      <div class="price-card featured">
+        <div class="best-tag">Best Value</div>
+        <div class="plan-name">Quarterly</div>
+        <div class="plan-price"><sup>$</sup>69</div>
+        <div class="plan-per">per 3 months · ~$23/mo</div>
+        <div class="plan-saving">Save $6 vs monthly</div>
+      </div>
+      <div class="price-card">
+        <div class="plan-name">Yearly</div>
+        <div class="plan-price"><sup>$</sup>220</div>
+        <div class="plan-per">per year · ~$18/mo</div>
+        <div class="plan-saving">Save $80 vs monthly</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER FUNNEL -->
+  <div class="funnel-section">
+    <div class="section-label">03 — User Conversion Funnel</div>
+    <div class="card">
+      <div class="funnel">
+        <div class="funnel-step">
+          <div class="funnel-step-left">
+            <div class="step-num" style="background:rgba(107,116,148,0.2);color:#8899bb;border:1px solid rgba(107,116,148,0.3)">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-title">User joins Free Channel</div>
+            <div class="step-desc">Discovers channel via organic search, referral, or Telegram directory. Sees real tenders but delayed by 3–5 days.</div>
+            <span class="step-tag" style="background:rgba(107,116,148,0.15);color:#8899bb;border:1px solid rgba(107,116,148,0.2)">🧲 Awareness</span>
+          </div>
+        </div>
+
+        <div class="funnel-step">
+          <div class="funnel-step-left">
+            <div class="step-num" style="background:rgba(75,110,255,0.15);color:#7b97ff;border:1px solid rgba(75,110,255,0.3)">2</div>
+            <div class="step-line" style="background:linear-gradient(to bottom,#7b97ff,transparent)"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-title">Experiences value gap</div>
+            <div class="step-desc">Realizes tenders are posted 3+ days late. Sees conversion CTA: <em style="color:#ccc">"⚡ This tender posted 3 days earlier in Premium → @YourBot"</em></div>
+            <span class="step-tag" style="background:rgba(255,80,80,0.1);color:#ff7a7a;border:1px solid rgba(255,80,80,0.2)">⏱ Urgency trigger</span>
+          </div>
+        </div>
+
+        <div class="funnel-step">
+          <div class="funnel-step-left">
+            <div class="step-num" style="background:rgba(75,110,255,0.2);color:#7b97ff;border:1px solid rgba(75,110,255,0.35)">3</div>
+            <div class="step-line" style="background:linear-gradient(to bottom,#4B6EFF,transparent)"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-title">Clicks CTA → Bot interaction</div>
+            <div class="step-desc">Bot explains value proposition, displays pricing plans, provides localized payment instructions via Payme / Click / Uzum.</div>
+            <span class="step-tag" style="background:rgba(75,110,255,0.12);color:#7b97ff;border:1px solid rgba(75,110,255,0.25)">🤖 Bot funnel</span>
+          </div>
+        </div>
+
+        <div class="funnel-step">
+          <div class="funnel-step-left">
+            <div class="step-num" style="background:rgba(255,184,0,0.15);color:var(--accent3);border:1px solid rgba(255,184,0,0.3)">4</div>
+            <div class="step-line" style="background:linear-gradient(to bottom,var(--accent3),transparent)"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-title">Selects plan & pays</div>
+            <div class="step-desc">User selects plan, completes local payment. Admin or automated system verifies payment confirmation.</div>
+            <span class="step-tag" style="background:rgba(255,184,0,0.1);color:var(--accent3);border:1px solid rgba(255,184,0,0.25)">💳 Transaction</span>
+          </div>
+        </div>
+
+        <div class="funnel-step">
+          <div class="funnel-step-left">
+            <div class="step-num" style="background:rgba(42,239,176,0.15);color:var(--accent);border:1px solid rgba(42,239,176,0.35)">5</div>
+          </div>
+          <div class="step-content" style="padding-bottom:0">
+            <div class="step-title" style="color:var(--accent)">Receives Premium access</div>
+            <div class="step-desc">Bot sends time-limited private invite link. User joins premium channel with automated subscription tracking and expiry management.</div>
+            <span class="step-tag" style="background:rgba(42,239,176,0.1);color:var(--accent);border:1px solid rgba(42,239,176,0.3)">✅ Conversion complete</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT OPTIONS -->
+  <div class="payment-section">
+    <div class="section-label">04 — Payment Infrastructure</div>
+    <div class="payment-grid">
+      <div class="payment-card">
+        <div class="phase-pill phase-a">Phase A · Launch</div>
+        <div class="payment-title">Manual Verification</div>
+        <div class="tools-list">
+          <span class="tool-chip">Click</span>
+          <span class="tool-chip">Payme</span>
+          <span class="tool-chip">Uzum Bank</span>
+          <span class="tool-chip">Apelsin</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.55">Bot sends payment instructions. User pays with Telegram username in comment, sends screenshot. Admin confirms manually.</div>
+        <div class="pro-con">
+          <div class="pro">✓ Fast to launch, no dev required</div>
+          <div class="con">✗ Manual verification overhead</div>
+        </div>
+      </div>
+
+      <div class="payment-card" style="border-color:rgba(75,110,255,0.2)">
+        <div class="phase-pill phase-b">Phase B · Growth</div>
+        <div class="payment-title">Semi-Automated</div>
+        <div class="tools-list">
+          <span class="tool-chip">Telegram Bot</span>
+          <span class="tool-chip">Google Sheets</span>
+          <span class="tool-chip">Make.com</span>
+          <span class="tool-chip">Zapier</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.55">User includes username in payment comment. Payment logged automatically. System matches payment → triggers invite link.</div>
+        <div class="pro-con">
+          <div class="pro">✓ Scalable, reduced manual work</div>
+          <div class="con">✗ Requires integration setup</div>
+        </div>
+      </div>
+
+      <div class="payment-card" style="border-color:rgba(255,184,0,0.15)">
+        <div class="phase-pill phase-c">Phase C · Future</div>
+        <div class="payment-title">Full Automation</div>
+        <div class="tools-list">
+          <span class="tool-chip">Telegram Pay API</span>
+          <span class="tool-chip">Custom Bot</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.55">Fully integrated payment flow with automatic access provisioning, renewal reminders, and instant expiry handling.</div>
+        <div class="pro-con">
+          <div class="pro">✓ Zero manual intervention</div>
+          <div class="con">✗ Limited Uzbekistan feasibility now</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVENUE MODEL -->
+  <div class="revenue-section">
+    <div class="section-label">05 — Revenue Streams</div>
+    <div class="revenue-grid">
+      <div class="revenue-card primary">
+        <h3><span style="color:var(--accent)">◉</span> Core Revenue</h3>
+        <ul class="revenue-items">
+          <li>💰 Monthly recurring subscriptions ($25/mo)</li>
+          <li>📅 Quarterly plans with retention incentive ($69)</li>
+          <li>🗓 Annual commitments — highest LTV ($220/yr)</li>
+          <li>🔄 Auto-renewal via bot reminders</li>
+        </ul>
+      </div>
+      <div class="revenue-card">
+        <h3><span style="color:var(--accent3)">◎</span> Secondary Streams</h3>
+        <ul class="revenue-items">
+          <li>📝 EOI / proposal support services</li>
+          <li>📌 Sponsored posts (limited, curated)</li>
+          <li>📊 Opportunity scoring add-ons</li>
+          <li>🤝 Consulting firm partnerships</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="roadmap-section">
+    <div class="section-label">06 — Implementation Roadmap</div>
+    <div class="roadmap-grid">
+      <div class="roadmap-card p1">
+        <div class="roadmap-phase">Phase 1</div>
+        <div class="roadmap-title">Launch</div>
+        <ul class="roadmap-items">
+          <li>Free channel setup</li>
+          <li>Premium channel setup</li>
+          <li>Manual payment verification</li>
+          <li>Basic bot interaction</li>
+        </ul>
+        <div class="phase-num">1</div>
+      </div>
+      <div class="roadmap-card p2">
+        <div class="roadmap-phase">Phase 2</div>
+        <div class="roadmap-title">Growth</div>
+        <ul class="roadmap-items">
+          <li>Semi-automated payments</li>
+          <li>Subscription tracking</li>
+          <li>Structured CRM of users</li>
+          <li>Conversion analytics</li>
+        </ul>
+        <div class="phase-num">2</div>
+      </div>
+      <div class="roadmap-card p3">
+        <div class="roadmap-phase">Phase 3</div>
+        <div class="roadmap-title">Scale</div>
+        <ul class="roadmap-items">
+          <li>Full payment automation</li>
+          <li>Advanced user analytics</li>
+          <li>Opportunity scoring AI</li>
+          <li>Multi-segment channels</li>
+        </ul>
+        <div class="phase-num">3</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RISK -->
+  <div class="risk-section">
+    <div class="section-label">07 — Risk & Mitigation</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="risk-table">
+        <thead>
+          <tr>
+            <th style="width:40%">Risk</th>
+            <th>Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="risk-cell">⚠ Users remain in free tier</td>
+            <td class="mit-cell">✓ Enforce strict 3–5 day delay; embed urgency CTAs</td>
+          </tr>
+          <tr>
+            <td class="risk-cell">⚠ Payment friction (local market)</td>
+            <td class="mit-cell">✓ Use trusted local payment systems (Payme, Click)</td>
+          </tr>
+          <tr>
+            <td class="risk-cell">⚠ Subscription churn</td>
+            <td class="mit-cell">✓ Quarterly/annual plans with strong savings incentive</td>
+          </tr>
+          <tr>
+            <td class="risk-cell">⚠ Content leakage / resharing</td>
+            <td class="mit-cell">✓ Limit forwarding + watermark premium posts</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- BOTTOM LINE -->
+  <div class="bottom-line">
+    <div class="section-label">08 — Bottom Line</div>
+    <div class="bottom-card">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px;margin-bottom:20px;color:var(--accent)">Core Revenue Flow</div>
+        <div class="flow-line">
+          <div class="flow-node">Free (delayed)</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">Bot CTA</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">Local Payment</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node highlight">Premium Access</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px;margin-bottom:20px;">Key Advantages</div>
+        <ul class="advantages-list">
+          <li><div class="adv-dot"></div>Simple to implement from day one</li>
+          <li><div class="adv-dot"></div>Near-zero operational cost per user</li>
+          <li><div class="adv-dot"></div>Recurring subscription revenue</li>
+          <li><div class="adv-dot"></div>Highly scalable within Uzbekistan</li>
+          <li><div class="adv-dot"></div>Speed advantage = real consulting ROI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;color:var(--muted);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;margin-top:16px">
+    Confidential · Telegram Consulting Tender Channel · Uzbekistan Market · 2025–2026
+  </div>
+
+</div>
+</body>
+</html>
